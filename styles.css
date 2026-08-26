@@ -1,0 +1,72 @@
+/* Variables y Configuración de Temas */
+:root {
+    --bg-main: #0f172a;       /* Fondo Oscuro */
+    --bg-card: #1e293b;       /* Tarjetas Oscuras */
+    --text-main: #f8fafc;     /* Texto Claro */
+    --text-mute: #94a3b8;     /* Texto Secundario */
+    --border-color: #334155;  /* Borde Oscuro */
+}
+
+/* Modo Claro */
+html.light {
+    --bg-main: #f8fafc;       /* Fondo Claro */
+    --bg-card: #ffffff;       /* Tarjetas Blancas */
+    --text-main: #0f172a;     /* Texto Oscuro */
+    --text-mute: #475569;     /* Texto Secundario */
+    --border-color: #e2e8f0;  /* Borde Claro */
+}
+
+/* Aplicación Global */
+body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-mute) !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Clases Personalizadas para Texto */
+.text-brandText {
+    color: var(--text-main) !important;
+}
+
+.text-brandMute {
+    color: var(--text-mute) !important;
+}
+
+/* Ajustes dinámicos del Modo Claro */
+html.light h1, html.light h2, html.light h3, html.light label {
+    color: var(--text-main) !important;
+}
+
+html.light p {
+    color: var(--text-mute) !important;
+}
+
+html.light .bg-slate-800, 
+html.light .bg-slate-900,
+html.light #mobile-menu,
+html.light #cv-modal > div {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+
+html.light .glass-nav {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Degradados y Efectos Visuales */
+.glass-nav {
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #0284c7 0%, #7c3aed 50%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.glow-avatar {
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.25);
+}
