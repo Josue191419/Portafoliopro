@@ -41,10 +41,11 @@
                 <button id="theme-toggle" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/50 flex items-center justify-center text-slate-100 hover:border-sky-500 transition-all" title="Cambiar tema">
                     <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
                 </button>
-                <button id="mobile-menu-btn" class="md:hidden text-slate-100 p-2 focus:outline-none">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
             </div>
+            <button id="mobile-menu-btn" class="md:hidden text-slate-100 p-2 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
         </div>
 
         <!-- Menú Móvil -->
@@ -257,53 +258,55 @@
                     </div>
                 </div>
 
-                <!-- Proyecto 2 -->
-                <div class="project-card backend web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
+              <!-- Proyecto 1: Control de Viajes -->
+                <div class="project-card web pwa bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
                     <div>
                         <div class="h-48 bg-slate-900 relative flex items-center justify-center p-6 border-b border-slate-800">
-                            <i class="fa-solid fa-store text-6xl text-purple-400"></i>
-                            <span class="absolute top-4 right-4 text-xs font-mono bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full border border-purple-500/30">Full Stack</span>
+                            <i class="fa-solid fa-truck-front text-6xl text-amber-400"></i>
+                            <span class="absolute top-4 right-4 text-xs font-mono bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full border border-amber-500/30">PWA & Logística</span>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brandText mb-2">E-Commerce API & Dashboard</h3>
+                            <h3 class="text-xl font-bold text-brandText mb-2">Control de Viajes de Camiones</h3>
                             <p class="text-sm text-brandMute mb-4 leading-relaxed">
-                                API RESTful para gestión de inventarios, carrito de compras, usuarios y roles de acceso con panel administrativo responsivo.
+                                Sistema de gestión logística para monitoreo de combustible y kilometraje. Calcula eficiencia de litros por km (L/KM), gastos operativos y genera reportes en PDF.
                             </p>
                             <div class="flex flex-wrap gap-2">
-                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-purple-400">C# .NET</span>
-                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-purple-400">SQL Server</span>
-                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-purple-400">REST API</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-amber-400">JavaScript ES6+</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-amber-400">jsPDF & AutoTable</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-amber-400">PWA Manifest</span>
                             </div>
                         </div>
                     </div>
                     <div class="p-6 pt-0 border-t border-slate-800/50 flex justify-between items-center mt-4">
-                        <span class="text-xs text-brandMute"><i class="fa-solid fa-lock mr-1"></i> Demostración Privada</span>
-                        <a href="https://github.com" target="_blank" class="text-brandMute hover:text-brandText text-lg"><i class="fa-brands fa-github"></i></a>
+                       
+                        <a href="https://github.com/Josue191419" target="_blank" class="text-brandMute hover:text-brandText text-lg"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://josue191419.github.io/Control-de-Viajes-de-Camiones/" target="_blank" class="text-sm font-semibold text-amber-400 hover:underline flex items-center gap-1.5">
+                            Ver Landing  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
                     </div>
                 </div>
-
-                <!-- Proyecto 3 -->
-                <div class="project-card academic backend bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
+  <!-- Proyecto 2: Mundo Katana -->
+           <div class="project-card web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
                     <div>
                         <div class="h-48 bg-slate-900 relative flex items-center justify-center p-6 border-b border-slate-800">
-                            <i class="fa-solid fa-shield-halved text-6xl text-emerald-400"></i>
-                            <span class="absolute top-4 right-4 text-xs font-mono bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/30">Seguridad SQL</span>
+                            <i class="fa-solid fa-khanda text-6xl text-purple-400"></i>
+                            <span class="absolute top-4 right-4 text-xs font-mono bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full border border-purple-500/30">Frontend & Admin</span>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brandText mb-2">DB Security Auditor</h3>
+                            <h3 class="text-xl font-bold text-brandText mb-2">Mundo Katana</h3>
                             <p class="text-sm text-brandMute mb-4 leading-relaxed">
-                                Sistema de auditoría automática para la detección de vulnerabilidades e inyecciones de SQL en bases de datos relacionales.
+                                Galería interactiva de katanas tradicionales. Incluye tarjetas 3D Flip, persistencia local con localStorage, modo oscuro y panel de administración protegido.
                             </p>
                             <div class="flex flex-wrap gap-2">
-                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-emerald-400">Python</span>
-                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-emerald-400">PostgreSQL</span>
-                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-emerald-400">Cybersecurity</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-purple-400">JavaScript DOM</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-purple-400">localStorage</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-purple-400">CSS 3D Transforms</span>
                             </div>
                         </div>
                     </div>
                     <div class="p-6 pt-0 border-t border-slate-800/50 flex justify-between items-center mt-4">
-                        <a href="https://github.com" target="_blank" class="text-sm font-semibold text-emerald-400 hover:underline flex items-center gap-1.5">
-                            Ver Código <i class="fa-brands fa-github"></i>
+                        <a href="https://josue191419.github.io/Mundo-Katana/" target="_blank" class="text-sm font-semibold text-purple-400 hover:underline flex items-center gap-1.5">
+                            Ver Landing  <i class="fa-brands fa-github"></i>
                         </a>
                     </div>
                 </div>
