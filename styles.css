@@ -70,3 +70,46 @@ html.light .glass-nav {
 .glow-avatar {
     box-shadow: 0 0 35px rgba(56, 189, 248, 0.25);
 }
+/* Paleta nueva: un solo acento */
+:root { --bg-main:#121716; --bg-card:#1B2321; --text-main:#E6ECEA; --text-mute:#9BABA6; --border-color:#2E3A37; }
+html.light { --bg-main:#F5F7F6; --bg-card:#FFFFFF; --text-main:#17211E; --text-mute:#4A5A55; --border-color:#DCE3E0; }
+html.light .text-sky-400, html.light .text-purple-400,
+html.light .text-emerald-400, html.light .text-amber-400 { color:#0F6E5C !important; }
+.glass-nav { background-color: rgba(18,23,22,.9); }
+.gradient-text { background:none; -webkit-text-fill-color:currentColor; color:var(--text-main); }
+
+/* Movimiento, foco y capas al bajar */
+:root { --salida: cubic-bezier(.23,1,.32,1); }
+a, button { transition: color .16s var(--salida), background-color .16s var(--salida), border-color .16s var(--salida), transform .16s var(--salida) !important; }
+a:active, button:active { transform: scale(.97); }
+:focus-visible { outline: 2px solid #5CC2A8 !important; outline-offset: 3px; }
+html.light :focus-visible { outline-color: #0F6E5C !important; }
+section[id] { scroll-margin-top: 4rem; }
+.saltar { position:fixed; left:1rem; top:-4rem; z-index:70; padding:.5rem 1rem; background:var(--bg-card); color:var(--text-main); }
+.saltar:focus { top:1rem; }
+.progreso { display:none; position:fixed; inset:0 0 auto 0; height:2px; background:#5CC2A8; transform-origin:left; z-index:60; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .progreso { display:block; animation: avance linear; animation-timeline: scroll(); }
+    .reveal { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    .foto { animation: capa linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto !important; } *, *::before { transition-duration:0s !important; animation:none !important; } }
+@keyframes avance { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+@keyframes subir { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:none } }
+@keyframes capa { to { transform:translateY(48px) } }
+/* Modo claro: secciones alternas, pie y etiquetas */
+html.light [class~="bg-slate-800/40"] { background-color:#EAEFED !important; border-color:var(--border-color) !important; }
+html.light footer { background-color:#EAEFED !important; }
+html.light .project-card .bg-slate-900, html.light input, html.light textarea { background-color:#F5F7F6 !important; border-color:var(--border-color) !important; color:var(--text-main); }
+html.light .project-card div { border-color:var(--border-color) !important; }
+
+/* Átomo alrededor de la foto */
+.foto { isolation: isolate; }
+.foto > div { border-radius: 50%; }
+.foto::before, .orbita { content: ""; position: absolute; inset: -22%; z-index: -1; }
+.foto::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20400%27%20fill%3D%27none%27%20stroke%3D%27%235CC2A8%27%20stroke-width%3D%271.5%27%20opacity%3D%27.6%27%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27200%27%20rx%3D%27196%27%20ry%3D%2770%27%20transform%3D%27rotate%280%20200%20200%29%27/%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27200%27%20rx%3D%27196%27%20ry%3D%2770%27%20transform%3D%27rotate%2860%20200%20200%29%27/%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27200%27%20rx%3D%27196%27%20ry%3D%2770%27%20transform%3D%27rotate%28120%20200%20200%29%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.orbita i { position: absolute; translate: -50% -50%; width: 2rem; height: 2rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg-card); color: var(--text-main);
+  border: 1px solid #5CC2A8; font-size: 1rem; }

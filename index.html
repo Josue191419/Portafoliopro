@@ -6,24 +6,31 @@
     <title>Portafolio Profesional | Josué Francisco Solano Arce</title>
     
     <!-- Fuentes y CDN externos -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Hoja de Estilos Personalizada (Ruta Relativa) -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        const a = { 400: '#5CC2A8', 500: '#5CC2A8' };
+        tailwind.config = { theme: { extend: { colors: {
+            sky: a, purple: a, emerald: a, amber: a,
+            slate: { 700: '#2E3A37', 800: '#1B2321', 900: '#121716', 950: '#0C100F' }
+        } } } };
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="font-sans antialiased selection:bg-sky-500 selection:text-white">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    <div class="progreso" aria-hidden="true"></div>
 
     <!-- NAVEGACIÓN PRINCIPAL -->
     <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="#inicio" class="flex items-center gap-2 font-mono font-bold text-lg text-brandText tracking-tight">
-                <span class="text-sky-400">&lt;</span>
-                <span>Josue Francisco Solano Arce</span>
-                <span class="text-purple-400">/&gt;</span>
+                <span>Josue Solano</span>
             </a>
 
             <!-- Menú de Escritorio -->
@@ -38,11 +45,10 @@
 
             <!-- Acciones -->
             <div class="flex items-center gap-3">
-                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/50 flex items-center justify-center text-slate-100 hover:border-sky-500 transition-all" title="Cambiar tema">
+                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/50 flex items-center justify-center text-slate-100 hover:border-sky-500 transition-all" title="Cambiar tema" aria-label="Cambiar tema">
                     <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
                 </button>
-            </div>
-            <button id="mobile-menu-btn" class="md:hidden text-slate-100 p-2 focus:outline-none">
+            <button id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden text-slate-100 p-2 focus:outline-none">
                 <i class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
@@ -59,25 +65,19 @@
         </div>
     </header>
 
+    <main id="contenido">
     <!-- SECCIÓN HERO -->
     <section id="inicio" class="min-h-screen pt-32 pb-20 flex items-center relative overflow-hidden">
-        <div class="absolute top-1/3 left-10 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center w-full">
             <div class="md:col-span-7 flex flex-col items-start">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 font-mono text-xs font-semibold uppercase tracking-widest mb-6">
-                    <i class="fa-solid fa-circle text-[8px] text-emerald-400 animate-pulse"></i> Disponible para Proyectos y Empleo
-                </span>
+                <p class="text-sky-400 font-medium mb-4">Disponible para proyectos y empleo</p>
 
-                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-brandText leading-tight mb-6">
-                    Hola, soy <br>
-                    <span class="gradient-text">Josue Francisco Solano Arce</span>
+                <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-brandText leading-tight mb-6">
+                    Josue Francisco<br>Solano Arce
                 </h1>
 
-                <p class="font-mono text-lg sm:text-xl text-sky-400 mb-6">
-                    &gt; Software Developer & Full Stack Engineer
-                </p>
+                <p class="text-xl text-brandText mb-4">Desarrollador de software full stack</p>
 
                 <p class="text-lg text-brandMute mb-8 leading-relaxed max-w-2xl">
                     Especializado en la creación de soluciones de software robustas, escalables y orientadas a resultados. Apasionado por la arquitectura limpia, las tecnologías modernas y la resolución efectiva de problemas.
@@ -88,23 +88,21 @@
                         Explorar Proyectos <i class="fa-solid fa-arrow-down text-xs"></i>
                     </a>
                     <a href="./CurriculumVita.pdf" download="Curriculum_Josue_Solano.pdf" class="px-8 py-4 rounded-full bg-slate-800 border border-slate-700 text-brandText font-semibold hover:border-sky-500 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-file-pdf text-red-400"></i> Descargar Currículum
+                    <i class="fa-solid fa-file-pdf text-sky-400"></i> Descargar Currículum
                 </a>
                 </div>
 
                 <div class="flex items-center gap-4 text-xl">
-                    <span class="text-xs font-mono uppercase tracking-wider text-brandMute mr-2">Sígueme:</span>
-                    <a href="https://github.com/Josue191419" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/60 flex items-center justify-center text-brandText hover:text-sky-400 hover:border-sky-400 transition-all"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/60 flex items-center justify-center text-brandText hover:text-sky-400 hover:border-sky-400 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="mailto:josuesolano2002@gmail.com" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/60 flex items-center justify-center text-brandText hover:text-sky-400 hover:border-sky-400 transition-all"><i class="fa-solid fa-envelope"></i></a>
+                    
+                    <a href="https://github.com/Josue191419" target="_blank" rel="noopener" aria-label="GitHub" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/60 flex items-center justify-center text-brandText hover:text-sky-400 hover:border-sky-400 transition-all"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:josuesolano2002@gmail.com" aria-label="Enviar correo" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700/60 flex items-center justify-center text-brandText hover:text-sky-400 hover:border-sky-400 transition-all"><i class="fa-solid fa-envelope"></i></a>
                 </div>
             </div>
 
             <div class="md:col-span-5 flex justify-center">
-                <div class="relative w-64 h-64 sm:w-80 sm:h-80">
-                    <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-sky-500 to-purple-500 rotate-6 opacity-40 blur-lg"></div>
-                    <div class="relative w-full h-full rounded-3xl bg-slate-800 border-2 border-sky-500/30 overflow-hidden glow-avatar flex items-center justify-center">
-                        <img src="./WhatsApp Image 2026-08-25 at 8.35.27 PM.jpeg" alt="Foto de perfil" class="w-full h-full object-cover">
+                <div class="foto relative w-64 h-64 sm:w-80 sm:h-80">
+                    <div class="relative w-full h-full rounded-3xl bg-slate-800 border-2 border-sky-500/30 overflow-hidden flex items-center justify-center">
+                        <img src="./WhatsApp Image 2026-08-25 at 8.35.27 PM.jpeg" alt="Josue Solano" width="320" height="320" class="w-full h-full object-cover">
                     </div>
                 </div>
             </div>
@@ -115,28 +113,23 @@
     <section id="sobre-mi" class="py-24 bg-slate-800/40 border-y border-slate-800">
         <div class="max-w-7xl mx-auto px-6">
             <div class="max-w-3xl mb-16">
-                <span class="font-mono text-sky-400 text-sm tracking-widest uppercase">// Conóceme Mejor</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-brandText mt-2">Perfil Profesional y Filosofía de Trabajo</h2>
+                <h2 class="reveal text-3xl sm:text-4xl font-bold text-brandText mt-2">Perfil Profesional y Filosofía de Trabajo</h2>
             </div>
 
             <div class="grid md:grid-cols-12 gap-12 items-center">
                 <div class="md:col-span-7 space-y-6 text-lg leading-relaxed">
                     <p>
-                        Soy un estudiante/graduado entusiasta de <strong class="text-brandText">Ingeniería de Software</strong> apasionado por la construcción de sistemas digitales integrales. Me especializo en traducir requerimientos complejos de negocio en aplicaciones eficientes, accesibles y seguras.
+                        Soy un estudiante entusiasta de <strong class="text-brandText">Ingeniería de Software</strong> apasionado por la construcción de sistemas digitales integrales. Me especializo en traducir requerimientos complejos de negocio en aplicaciones eficientes, accesibles y seguras.
                     </p>
                     <p>
                         Cuento con formación rigurosa en metodologías ágiles (<strong class="text-sky-400">Scrum</strong>), arquitectura de software, bases de datos relacionales y desarrollo Web Full Stack. Mi enfoque principal es escribir código limpio, fácil de mantener y con excelentes estándares de calidad.
                     </p>
                 </div>
 
-                <div class="md:col-span-5 grid grid-cols-2 gap-4">
+                <div class="md:col-span-5 grid grid-cols-1 gap-4">
                     <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700/50">
                         <span class="font-mono text-4xl font-bold text-sky-400 block mb-1">10+</span>
                         <span class="text-sm text-brandMute font-medium">Proyectos Realizados</span>
-                    </div>
-                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700/50">
-                        <span class="font-mono text-4xl font-bold text-purple-400 block mb-1">100%</span>
-                        <span class="text-sm text-brandMute font-medium">Compromiso y Calidad</span>
                     </div>
                     <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700/50">
                         <span class="font-mono text-4xl font-bold text-emerald-400 block mb-1">5+</span>
@@ -154,9 +147,8 @@
     <!-- SECCIÓN HABILIDADES -->
     <section id="habilidades" class="py-24">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="font-mono text-sky-400 text-sm tracking-widest uppercase">// Mi Stack Tecnológico</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-brandText mt-2">Herramientas y Tecnologías</h2>
+            <div class="max-w-3xl mb-16">
+                <h2 class="reveal text-3xl sm:text-4xl font-bold text-brandText mt-2">Herramientas y Tecnologías</h2>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -166,10 +158,10 @@
                     </div>
                     <h3 class="font-bold text-lg text-brandText mb-4">Frontend</h3>
                     <ul class="space-y-2 text-sm">
-                        <li class="flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5 / CSS3 / JavaScript</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-html5 text-sky-400"></i> HTML5 / CSS3 / JavaScript</li>
                         <li class="flex items-center gap-2"><i class="fa-brands fa-react text-sky-400"></i> React.js / Vite</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-wind text-teal-400"></i> Tailwind CSS / Bootstrap</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-purple-400"></i> Responsive Design / UX</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-wind text-sky-400"></i> Tailwind CSS / Bootstrap</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-sky-400"></i> Responsive Design / UX</li>
                     </ul>
                 </div>
 
@@ -179,10 +171,10 @@
                     </div>
                     <h3 class="font-bold text-lg text-brandText mb-4">Backend</h3>
                     <ul class="space-y-2 text-sm">
-                        <li class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-blue-500"></i> C# / .NET Core</li>
-                        <li class="flex items-center gap-2"><i class="fa-brands fa-node-js text-green-500"></i> Node.js / Express</li>
-                        <li class="flex items-center gap-2"><i class="fa-brands fa-python text-yellow-400"></i> Python</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-gears text-indigo-400"></i> RESTful APIs Architecture</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-sky-400"></i> C# / .NET Core</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-node-js text-sky-400"></i> Node.js / Express</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-python text-sky-400"></i> Python</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-gears text-sky-400"></i> RESTful APIs Architecture</li>
                     </ul>
                 </div>
 
@@ -192,10 +184,10 @@
                     </div>
                     <h3 class="font-bold text-lg text-brandText mb-4">Bases de Datos</h3>
                     <ul class="space-y-2 text-sm">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-database text-blue-400"></i> SQL Server / MySQL</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-leaf text-green-500"></i> PostgreSQL / MongoDB</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-sitemap text-amber-400"></i> Modelado Relacional (ER)</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-key text-red-400"></i> Stored Procedures & Consultas</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-database text-sky-400"></i> SQL Server / MySQL</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-leaf text-sky-400"></i> PostgreSQL / MongoDB</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-sitemap text-sky-400"></i> Modelado Relacional (ER)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-key text-sky-400"></i> Stored Procedures & Consultas</li>
                     </ul>
                 </div>
 
@@ -205,10 +197,10 @@
                     </div>
                     <h3 class="font-bold text-lg text-brandText mb-4">Herramientas & Ágil</h3>
                     <ul class="space-y-2 text-sm">
-                        <li class="flex items-center gap-2"><i class="fa-brands fa-git-alt text-orange-600"></i> Git & GitHub / Versioning</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-git-alt text-sky-400"></i> Git & GitHub / Versioning</li>
                         <li class="flex items-center gap-2"><i class="fa-solid fa-users text-sky-400"></i> Metodología Scrum / Jira</li>
-                        <li class="flex items-center gap-2"><i class="fa-brands fa-docker text-blue-500"></i> Docker (Básicos)</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-vial text-purple-400"></i> Pruebas Unitarias & QA</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-docker text-sky-400"></i> Docker (Básicos)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-vial text-sky-400"></i> Pruebas Unitarias & QA</li>
                     </ul>
                 </div>
             </div>
@@ -218,21 +210,19 @@
     <!-- SECCIÓN PROYECTOS -->
     <section id="proyectos" class="py-24 bg-slate-800/40 border-y border-slate-800">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="font-mono text-sky-400 text-sm tracking-widest uppercase">// Casos de Estudio y Desarrollo</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-brandText mt-2">Proyectos Destacados</h2>
+            <div class="max-w-3xl mb-12">
+                <h2 class="reveal text-3xl sm:text-4xl font-bold text-brandText mt-2">Proyectos Destacados</h2>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-3 mb-12 font-mono text-sm">
+            <div class="flex flex-wrap gap-3 mb-12 font-mono text-sm">
                 <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full bg-sky-500 text-slate-950 font-semibold transition-all">Todos</button>
                 <button data-filter="web" class="filter-btn px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-brandMute hover:text-brandText transition-all">Web Apps</button>
-                <button data-filter="backend" class="filter-btn px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-brandMute hover:text-brandText transition-all">Backend / APIs</button>
                 <button data-filter="academic" class="filter-btn px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-brandMute hover:text-brandText transition-all">Universitarios</button>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8" id="projects-grid">
+         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch" id="projects-grid">
                 <!-- Proyecto 1 -->
-                <div class="project-card academic web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
+                <div class="project-card reveal academic web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
                     <div>
                         <div class="h-48 bg-slate-900 relative flex items-center justify-center p-6 border-b border-slate-800">
                             <i class="fa-solid fa-cubes text-6xl text-sky-400"></i>
@@ -254,12 +244,11 @@
                         <a href="https://segede-app-b0d6gbdcbyetbgfk.centralus-01.azurewebsites.net/" target="_blank" class="text-sm font-semibold text-sky-400 hover:underline flex items-center gap-1.5">
                             Ver Landing <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                         </a>
-                        <a href="https://github.com" target="_blank" class="text-brandMute hover:text-brandText text-lg"><i class="fa-brands fa-github"></i></a>
                     </div>
                 </div>
 
-              <!-- Proyecto 1: Control de Viajes -->
-                <div class="project-card web pwa bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
+                <!-- Proyecto 2: Control de Viajes -->
+                <div class="project-card reveal web pwa bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
                     <div>
                         <div class="h-48 bg-slate-900 relative flex items-center justify-center p-6 border-b border-slate-800">
                             <i class="fa-solid fa-truck-front text-6xl text-amber-400"></i>
@@ -278,15 +267,15 @@
                         </div>
                     </div>
                     <div class="p-6 pt-0 border-t border-slate-800/50 flex justify-between items-center mt-4">
-                       
-                        <a href="https://github.com/Josue191419" target="_blank" class="text-brandMute hover:text-brandText text-lg"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://github.com/Josue191419" target="_blank" rel="noopener" aria-label="GitHub" class="text-brandMute hover:text-brandText text-lg"><i class="fa-brands fa-github"></i></a>
                         <a href="https://josue191419.github.io/TruckControl/" target="_blank" class="text-sm font-semibold text-amber-400 hover:underline flex items-center gap-1.5">
-                            Ver Landing  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Ver Landing <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
                 </div>
-  <!-- Proyecto 2: Mundo Katana -->
-           <div class="project-card web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
+
+                <!-- Proyecto 3: Mundo Katana -->
+                <div class="project-card reveal web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl transition-all">
                     <div>
                         <div class="h-48 bg-slate-900 relative flex items-center justify-center p-6 border-b border-slate-800">
                             <i class="fa-solid fa-khanda text-6xl text-purple-400"></i>
@@ -306,10 +295,40 @@
                     </div>
                     <div class="p-6 pt-0 border-t border-slate-800/50 flex justify-between items-center mt-4">
                         <a href="https://josue191419.github.io/Mundo-Katana/" target="_blank" class="text-sm font-semibold text-purple-400 hover:underline flex items-center gap-1.5">
-                            Ver Landing  <i class="fa-brands fa-github"></i>
+                            Ver Landing <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
                 </div>
+
+           <!-- Proyecto 4: Lista del súper -->
+                <div class="project-card reveal web bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden flex flex-col justify-between hover:border-emerald-500/50 hover:shadow-xl transition-all">
+                    <div>
+                        <div class="h-48 bg-slate-900 relative flex items-center justify-center p-6 border-b border-slate-800">
+                            <i class="fa-solid fa-cart-shopping text-6xl text-emerald-400"></i>
+                            <span class="absolute top-4 right-4 text-xs font-mono bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/30">PWA & OCR</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-brandText mb-2">Lista del súper</h3>
+                            <p class="text-sm text-brandMute mb-4 leading-relaxed">
+                                Lista de compras en colones con escáner de códigos de barras (BarcodeDetector / ZXing), OCR local de etiquetas de precio, consulta a Open Food Facts y Open Prices, y persistencia en localStorage.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-emerald-400">JavaScript Modules</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-emerald-400">ZXing & OCR</span>
+                                <span class="text-xs font-mono bg-slate-900 px-2.5 py-1 rounded text-emerald-400">localStorage</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-800/50 flex justify-between items-center mt-4">
+                        <a href="https://github.com/Josue191419/Lista--Supermercado" target="_blank" rel="noopener" aria-label="GitHub" class="text-brandMute hover:text-brandText text-lg">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://josue191419.github.io/Lista--Supermercado/" target="_blank" rel="noopener" class="text-sm font-semibold text-emerald-400 hover:underline flex items-center gap-1.5">
+                            Ver Demo <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+              </div>
             </div>
         </div>
     </section>
@@ -317,12 +336,11 @@
     <!-- SECCIÓN TRAYECTORIA Y EDUCACIÓN -->
     <section id="experiencia" class="py-24">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="font-mono text-sky-400 text-sm tracking-widest uppercase">// Historial y Aprendizaje</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-brandText mt-2">Educación y Experiencia</h2>
+            <div class="max-w-3xl mb-16">
+                <h2 class="reveal text-3xl sm:text-4xl font-bold text-brandText mt-2">Educación y Experiencia</h2>
             </div>
 
-            <div class="max-w-4xl mx-auto relative border-l-2 border-slate-700/60 pl-6 sm:pl-10 space-y-12">
+            <div class="max-w-4xl relative border-l-2 border-slate-700/60 pl-6 sm:pl-10 space-y-12">
                 <div class="relative group">
                     <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full bg-sky-500 border-4 border-slate-900 group-hover:scale-125 transition-transform"></div>
                     <span class="font-mono text-xs text-sky-400 font-semibold uppercase tracking-wider block mb-1">2024 - Presente</span>
@@ -360,8 +378,7 @@
     <section id="contacto" class="py-24 bg-slate-800/40 border-t border-slate-800 relative">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
             <div class="md:col-span-5">
-                <span class="font-mono text-sky-400 text-sm tracking-widest uppercase">// ¿Tienes una idea o proyecto?</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-brandText mt-2 mb-6">Ponte en Contacto</h2>
+                <h2 class="reveal text-3xl sm:text-4xl font-bold text-brandText mt-2 mb-6">Ponte en Contacto</h2>
                 <p class="text-brandMute leading-relaxed mb-8">
                     Estoy buscando activamente oportunidades de colaboración, proyectos freelancing o incorporación a equipos de desarrollo. ¡Envíame un mensaje y conversemos!
                 </p>
@@ -390,23 +407,23 @@
                 <form id="contact-form" class="space-y-6">
                     <div class="grid sm:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-mono font-bold text-brandText uppercase mb-2">Nombre</label>
-                            <input type="text" required placeholder="Tu Nombre" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors">
+                            <label for="nombre" class="block text-sm font-medium text-brandText mb-2">Nombre</label>
+                            <input name="nombre" id="nombre" type="text" required placeholder="Tu Nombre" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors">
                         </div>
                         <div>
-                            <label class="block text-xs font-mono font-bold text-brandText uppercase mb-2">Correo</label>
-                            <input type="email" required placeholder="tu@correo.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors">
+                            <label for="correo" class="block text-sm font-medium text-brandText mb-2">Correo</label>
+                            <input name="correo" id="correo" type="email" required placeholder="tu@correo.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-mono font-bold text-brandText uppercase mb-2">Asunto</label>
-                        <input type="text" required placeholder="Propuesta laboral / Consulta de proyecto" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors">
+                        <label for="asunto" class="block text-sm font-medium text-brandText mb-2">Asunto</label>
+                        <input name="asunto" id="asunto" type="text" required placeholder="Propuesta laboral / Consulta de proyecto" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-mono font-bold text-brandText uppercase mb-2">Mensaje</label>
-                        <textarea rows="4" required placeholder="Escribe aquí tu mensaje..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors resize-none"></textarea>
+                        <label for="mensaje" class="block text-sm font-medium text-brandText mb-2">Mensaje</label>
+                        <textarea name="mensaje" id="mensaje" rows="4" required placeholder="Escribe aquí tu mensaje..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-brandText focus:outline-none focus:border-sky-500 transition-colors resize-none"></textarea>
                     </div>
 
                     <button type="submit" class="w-full py-4 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition-all shadow-lg shadow-sky-500/20">
@@ -419,38 +436,15 @@
                     <div class="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 text-3xl flex items-center justify-center mb-4 border border-emerald-500/20">
                         <i class="fa-solid fa-check"></i>
                     </div>
-                    <h3 class="text-2xl font-bold text-brandText mb-2">¡Mensaje Enviado!</h3>
-                    <p class="text-brandMute max-w-sm mb-6 text-sm">Gracias por contactarme. Te responderé a la brevedad posible.</p>
+                    <h3 class="text-2xl font-bold text-brandText mb-2">Revisá tu correo</h3>
+                    <p class="text-brandMute max-w-sm mb-6 text-sm">Se abrió tu aplicación de correo con el mensaje listo. Presioná Enviar para que me llegue.</p>
                     <button id="reset-contact-btn" class="px-6 py-2.5 rounded-full bg-sky-500 text-slate-950 font-bold text-sm">Enviar otro mensaje</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- MODAL DE CURRÍCULUM PREVIEW -->
-    <div id="cv-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-slate-800 max-w-3xl w-full rounded-2xl border border-slate-700 p-6 sm:p-8 relative">
-            <button id="close-cv-modal-btn" class="absolute top-4 right-4 text-brandMute hover:text-brandText text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h3 class="text-2xl font-bold text-brandText mb-2">
-                <i class="fa-solid fa-file-pdf text-red-400 mr-2"></i> Currículum Vitae
-            </h3>
-            <p class="text-sm text-brandMute mb-4">Vista previa del documento oficial.</p>
-            
-            <div class="w-full h-[450px] rounded-xl overflow-hidden border border-slate-700 mb-6">
-                <iframe src="./CurriculumVita.pdf" class="w-full h-full" frameborder="0"></iframe>
-            </div>
-
-            <div class="flex justify-end gap-4">
-                <button id="close-cv-modal-btn-secondary" class="px-5 py-2.5 rounded-full bg-slate-900 text-brandText font-semibold text-sm">Cerrar</button>
-                <a href="./CurriculumVita.pdf" download class="px-5 py-2.5 rounded-full bg-sky-500 text-slate-950 font-bold text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-download"></i> Descargar PDF
-                </a>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <!-- FOOTER -->
     <footer class="py-8 bg-slate-900 border-t border-slate-800 text-center font-mono text-xs text-brandMute">

@@ -9,12 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.toggle('hidden')));
         });
 
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }
@@ -76,31 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 4. MODAL DE CURRÍCULUM PREVIEW
-    // ==========================================
-    const cvBtn = document.getElementById('cv-btn');
-    const cvModal = document.getElementById('cv-modal');
-    const closeCvBtn = document.getElementById('close-cv-modal-btn');
-    const closeCvBtnSec = document.getElementById('close-cv-modal-btn-secondary');
-
-    const toggleModal = (show) => {
-        if (cvModal) {
-            cvModal.classList.toggle('hidden', !show);
-            cvModal.classList.toggle('flex', show);
-        }
-    };
-
-    if (cvBtn) cvBtn.addEventListener('click', (e) => { e.preventDefault(); toggleModal(true); });
-    if (closeCvBtn) closeCvBtn.addEventListener('click', () => toggleModal(false));
-    if (closeCvBtnSec) closeCvBtnSec.addEventListener('click', () => toggleModal(false));
-
-    if (cvModal) {
-        cvModal.addEventListener('click', (e) => {
-            if (e.target === cvModal) toggleModal(false);
-        });
-    }
-
-    // ==========================================
     // 5. FORMULARIO DE CONTACTO
     // ==========================================
     const contactForm = document.getElementById('contact-form');
@@ -110,6 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            const d = new FormData(contactForm);
+            const cuerpo = `${d.get('mensaje')}\n\n${d.get('nombre')} (${d.get('correo')})`;
+            window.location.href = `mailto:josuesolano2002@gmail.com?subject=${encodeURIComponent(d.get('asunto'))}&body=${encodeURIComponent(cuerpo)}`;
             if (contactSuccess) contactSuccess.classList.remove('hidden');
         });
     }
@@ -122,37 +101,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-
+// Logos girando en las órbitas de la foto
 document.addEventListener('DOMContentLoaded', () => {
-    const cvBtn = document.getElementById('cv-btn');
-    const cvModal = document.getElementById('cv-modal');
-    const closeBtn = document.getElementById('close-cv-modal-btn');
-    const closeBtnSec = document.getElementById('close-cv-modal-btn-secondary');
+    const foto = document.querySelector('.foto');
+    if (!foto) return;
 
-    // Abrir modal
-    if (cvBtn && cvModal) {
-        cvBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            cvModal.classList.remove('hidden');
-            cvModal.classList.add('flex');
+    const orbita = document.createElement('div');
+    orbita.className = 'orbita';
+    orbita.setAttribute('aria-hidden', 'true');
+    foto.appendChild(orbita);
+
+    // icono, órbita (grados), segundos por vuelta, posición inicial (fracción de vuelta)
+    const logos = [
+        ['fa-html5', 0, 16, 0], ['fa-css3-alt', 0, 16, 1/3], ['fa-js', 0, 16, 2/3],
+        ['fa-react', 60, 20, 0], ['fa-node-js', 60, 20, 1/3], ['fa-python', 60, 20, 2/3],
+        ['fa-microsoft', 120, 18, 0], ['fa-git-alt', 120, 18, 1/3], ['fa-docker', 120, 18, 2/3]
+    ]
+        .map(([icono, angulo, segundos, inicio]) => {
+            const el = document.createElement('i');
+            el.className = `fa-brands ${icono}`;
+            orbita.appendChild(el);
+            return { el, a: angulo * Math.PI / 180, segundos, inicio };
         });
-    }
 
-    // Cerrar modal
-    const cerrar = () => {
-        if (cvModal) {
-            cvModal.classList.add('hidden');
-            cvModal.classList.remove('flex');
-        }
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const mover = (ms) => {
+        logos.forEach(({ el, a, segundos, inicio }) => {
+            const t = 2 * Math.PI * (inicio + a / 9 + (quieto.matches ? 0 : ms / 1000 / segundos));
+            const x = 49 * Math.cos(t);
+            const y = 17.5 * Math.sin(t);
+            el.style.left = `${50 + x * Math.cos(a) - y * Math.sin(a)}%`;
+            el.style.top = `${50 + x * Math.sin(a) + y * Math.cos(a)}%`;
+        });
+        requestAnimationFrame(mover);
     };
-
-    if (closeBtn) closeBtn.addEventListener('click', cerrar);
-    if (closeBtnSec) closeBtnSec.addEventListener('click', cerrar);
-
-    // Cerrar al hacer clic en el fondo oscuro
-    if (cvModal) {
-        cvModal.addEventListener('click', (e) => {
-            if (e.target === cvModal) cerrar();
-        });
-    }
+    requestAnimationFrame(mover);
 });
