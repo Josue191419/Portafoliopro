@@ -944,5 +944,5 @@
 }
 
 .bb8-toggle {
-  --toggle-size: 8px; /* prueba entre 7px y 9px para que quede exacto en tu navbar */
-}
+  --toggle-size: 7px; /* prueba entre 7px y 9px para que quede exacto en tu navbar */
+}  
