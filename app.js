@@ -111,30 +111,106 @@ document.addEventListener('DOMContentLoaded', () => {
     orbita.setAttribute('aria-hidden', 'true');
     foto.appendChild(orbita);
 
-    // icono, órbita (grados), segundos por vuelta, posición inicial (fracción de vuelta)
-    const logos = [
-        ['fa-html5', 0, 16, 0], ['fa-css3-alt', 0, 16, 1/3], ['fa-js', 0, 16, 2/3],
-        ['fa-react', 60, 20, 0], ['fa-node-js', 60, 20, 1/3], ['fa-python', 60, 20, 2/3],
-        ['fa-microsoft', 120, 18, 0], ['fa-git-alt', 120, 18, 1/3], ['fa-docker', 120, 18, 2/3]
-    ]
-        .map(([icono, angulo, segundos, inicio]) => {
-            const el = document.createElement('i');
-            el.className = `fa-brands ${icono}`;
-            orbita.appendChild(el);
-            return { el, a: angulo * Math.PI / 180, segundos, inicio };
-        });
+    // Iconos que recorren los dos triángulos de la estrella
+    const triangulos = [
+        [[50, 1], [92.4, 74.5], [7.6, 74.5]],
+        [[50, 99], [7.6, 25.5], [92.4, 25.5]]
+    ];
+    const grupos = [
+        ['fa-html5', 'fa-css3-alt', 'fa-js', 'fa-react', 'fa-node-js'],
+        ['fa-python', 'fa-microsoft', 'fa-git-alt', 'fa-docker']
+    ];
+    const logos = grupos.flatMap((iconos, t) => iconos.map((icono, i) => {
+        const el = document.createElement('i');
+        el.className = `fa-brands ${icono}`;
+        orbita.appendChild(el);
+        return { el, puntos: triangulos[t], inicio: i / iconos.length };
+    }));
 
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const mover = (ms) => {
-        logos.forEach(({ el, a, segundos, inicio }) => {
-            const t = 2 * Math.PI * (inicio + a / 9 + (quieto.matches ? 0 : ms / 1000 / segundos));
-            const x = 49 * Math.cos(t);
-            const y = 17.5 * Math.sin(t);
-            el.style.left = `${50 + x * Math.cos(a) - y * Math.sin(a)}%`;
-            el.style.top = `${50 + x * Math.sin(a) + y * Math.cos(a)}%`;
+        const avance = quieto.matches ? 0 : ms / 24000; // 24 segundos por vuelta
+        logos.forEach(({ el, puntos, inicio }) => {
+            const p = ((inicio + avance) % 1) * 3;
+            const lado = Math.floor(p);
+            const [x1, y1] = puntos[lado];
+            const [x2, y2] = puntos[(lado + 1) % 3];
+            el.style.left = `${x1 + (x2 - x1) * (p - lado)}%`;
+            el.style.top = `${y1 + (y2 - y1) * (p - lado)}%`;
         });
         requestAnimationFrame(mover);
     };
     requestAnimationFrame(mover);
+});
+
+// Animaciones: boceto a color, páginas y estrellas
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Estrellas: [sección, arriba %, derecha %, tamaño px]
+    const secciones = document.querySelectorAll('section[id]');
+    secciones.forEach((seccion, n) => {
+        [[10, 6, 18], [78, 3, 12], [45, 46, 10]].forEach(([arriba, derecha, tam], i) => {
+            const estrella = document.createElement('i');
+            estrella.className = 'fa-solid fa-star estrella';
+            estrella.setAttribute('aria-hidden', 'true');
+            estrella.style.cssText = `top:${arriba}%;right:${derecha}%;font-size:${tam}px;animation-delay:-${n + i * 2}s`;
+            seccion.appendChild(estrella);
+        });
+    });
+
+    if (!('IntersectionObserver' in window)) return;
+
+    const observador = new IntersectionObserver((entradas) => {
+        entradas.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+            setTimeout(() => target.classList.remove('cerrada', 'boceto'), i * 150);
+            observador.unobserve(target);
+        });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('.project-card').forEach((tarjeta) => {
+        tarjeta.classList.add('pagina', 'cerrada', 'boceto');
+        observador.observe(tarjeta);
+    });
+
+    const foto = document.querySelector('.foto');
+    if (foto) {
+        foto.classList.add('boceto');
+        setTimeout(() => foto.classList.remove('boceto'), 600);
+    }
+});
+
+
+// Video solo detrás de la foto
+document.addEventListener('DOMContentLoaded', () => {
+    const foto = document.querySelector('.foto');
+    if (!foto) return;
+
+    // Si quedó un <video> pegado en el HTML, se toma su archivo y se quita del encabezado
+    let archivo = 'whatsapp-video-2026-12-24-at-7.08.24-pm.mp4';
+    document.querySelectorAll('video').forEach((v) => {
+        const src = v.getAttribute('src') || v.querySelector('source')?.getAttribute('src');
+        if (src) archivo = src;
+        v.remove();
+    });
+
+    const video = document.createElement('video');
+    video.className = 'video-fondo';
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    video.setAttribute('aria-hidden', 'true');
+    video.src = archivo;
+    foto.appendChild(video);
+});
+
+// Interruptor sol / luna
+document.addEventListener('DOMContentLoaded', () => {
+    const boton = document.getElementById('theme-toggle');
+    const check = document.getElementById('tema-check');
+    if (!boton || !check) return;
+    check.checked = !document.documentElement.classList.contains('light');
+    check.addEventListener('change', () => boton.click());
 });
